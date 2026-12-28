@@ -1,45 +1,127 @@
-# ABB GoFa CRB 15000-10/1.52 - Conveyor Pick & Place Cell (Unity 6000.4.11f1)
+# ABB GoFa Pick-and-Place Simulation
 
-## Open and run
-1. Unity Hub -> Add -> select this folder -> open with **6000.4.11f1** (first import takes a while: ~35 MB of robot meshes; the Input System package is fetched).
-2. The project opens `Assets/Scenes/Main.unity` automatically (otherwise open it manually). If the scene ever looks empty/broken: menu **Tools > GoFa Cell > Rebuild Main Scene**.
-3. Press **Play**. The whole workcell is built at start-up by `WorkcellBootstrap` (the scene contains that single object by design).
-4. Press **START** (physical console button, HUD button, or F5).
+A 3D industrial automation simulation developed using **Unity 6 and C#**, featuring an ABB GoFa robotic arm performing automated pick-and-place operations using a conveyor belt and robotic gripper.
 
-## Controls
-| Action | Console button / HUD | Key |
-|---|---|---|
-| START (run cycle, or resume after STOP) | START | F5 |
-| STOP (decelerate + hold, belt stops, red light) | STOP | F6 |
-| RESET (clear parts/counter, robot to home, standby) | RESET | F7 |
-| HOME (abort cycle, robot returns home, standby) | HOME | F8 |
-Console buttons are clicked with the mouse. Camera: right-drag orbit, wheel zoom, keys **1-4** preset views (4 = console close-up). **J** = joint jog panel (drive each of the 6 axes independently while idle), **H** = hide HUD.
+The project simulates an industrial workstation where objects move along a conveyor, are picked up by the robot, and placed at designated positions.
 
-Tower light: GREEN running, YELLOW standby/homing, RED stopped, flashing RED fault.
+## Project Features
 
-## What is in it
-- `Assets/Resources/GoFaMeshes/LINK00-06.bytes`: the supplied ABB geometry (all 7 links, 100 % of triangles), converted mm->m and CAD Z-up -> Unity Y-up, pre-positioned relative to each joint pivot. Original files: `Assets/Models/ABB_GoFa_Source~`.
-- Kinematics (`Scripts/Core`, pure C#): joint axes/pivots measured from the supplied CAD, ABB datasheet limits, damped-least-squares IK, quintic joint trajectories with ABB axis-speed limits.
-- Pick & place, conveyor, sensor, gripper, pallet, cage with gate and conveyor opening, tower light, console, HUD, orbit camera: `Scripts/Workcell`, `Scripts/Robot`, `Scripts/UI`.
+- ABB GoFa 6-axis robotic arm.
+- Automated conveyor belt system.
+- Robotic gripper for object handling.
+- Automated pick-and-place operation.
+- Pallet-based object placement.
+- Human worker model with keyboard-based movement.
+- Interactive simulation controls.
 
-## Kinematic data derived from the CAD (zero pose, Unity metres, y up)
-| Joint | Pivot | Axis | Limits (ABB GoFa 10 kg) |
-|---|---|---|---|
-| J1 | (0, 0, 0) | Y (vertical) | +-270 deg |
-| J2 | (0.150, 0.400, 0) | Z | +-180 deg |
-| J3 | (0.150, 1.107, 0) | Z | -225 / +85 deg |
-| J4 | axis y=1.217 | X | +-180 deg |
-| J5 | (0.787, 1.217, 0) | Z | +-180 deg |
-| J6 | axis y=1.297 (flange face x=0.888) | X | +-270 deg |
-Method: J1/J4/J6 from STEP cylinder axes; J2/J3/J5 from circle fits to the bearing rims in the OBJ meshes (within ~1 mm). Note the CAD wrist is offset: the J6 axis is 80 mm above the J4/J5 axes. Home pose = (0,0,0,0,90,0) deg (arm upright, gripper pointing down).
+## Getting Started
 
-## Honest verification status
-Verified here (outside Unity, with a C# compiler and Python):
-- FK at zero pose reproduces the CAD flange centre (0.888, 1.297, 0) exactly.
-- IK converges (< 0.1 mm) for the pickup point and all 9 pallet cells + approach points; the whole cycle (home -> pick -> place -> home) was planned for all 9 cells with no joint-speed or limit violations.
-- Swept-volume check using the real ABB meshes + gripper: minimum clearance 10 mm to belt, 12 mm to pallet table, >0.5 m to the cage (`Tools/Validation`).
-- All Unity scripts compile against an API stub; default camera framing checked by projection.
+### Requirements
 
-**NOT verified: I had no Unity Editor.** The project has never been opened or run in Unity 6000.4.11f1. Not tested: script compilation against the real UnityEngine API, scene loading, physics behaviour of parts on the belt and in the gripper, TextMesh sizing on the console screen (the HUD shows the same status), material appearance, button/hotkey behaviour, STOP/RESET/HOME runtime behaviour. Expect that a few small fixes may be needed on first run; check the Console window.
+- Unity 6 (6000.4.11f1)
+- Unity Hub
+- Windows PC
 
-Known simplifications: the robot links have no colliders (only the gripper fingers do); cube grasp is a rigid attach when the jaws reach the part width, not a friction grasp; the pallet clears itself after 9 parts; the scene is generated at Play time, so objects are not visible in the Scene view in Edit mode. If Unity opens the project in a non-Built-in pipeline, materials fall back to the URP Lit shader only if the Standard shader is unavailable.
+### Opening the Project
+
+1. Clone or download this repository.
+2. Open Unity Hub.
+3. Select **Add → Add project from disk**.
+4. Browse to the downloaded project folder and select it.
+5. Open the project using **Unity 6 (6000.4.11f1)**.
+6. Open `Assets/Scenes/Main.unity` if it is not already open.
+7. Press the **Play** button in the Unity Editor.
+
+The workcell is initialized automatically when the simulation starts.
+
+## Robot Operation Controls
+
+The following keyboard shortcuts control the automated pick-and-place system:
+
+| Key | Function |
+|---|---|
+| F5 | START – Starts the conveyor belt and automated pick-and-place operation. |
+| F6 | STOP – Stops the current operation. |
+| F7 | RESET – Resets the simulation and clears the parts. |
+| F8 | HOME – Aborts the current cycle and returns the robot to its home position. |
+
+### Pick-and-Place Workflow
+
+1. Press **F5** to start the operation.
+2. The conveyor belt begins moving objects towards the pickup area.
+3. The robot moves towards the object.
+4. The gripper picks up the object.
+5. The robot transfers the object to the pallet.
+6. The process continues for the remaining placement positions.
+
+## Human Worker Controls
+
+The simulation includes a human worker model that can be moved using the keyboard.
+
+| Key | Function |
+|---|---|
+| W | Move backward. |
+| S | Move forward towards the robot. |
+| A | Move left. |
+| D | Move right. |
+
+These controls allow the user to move the worker around the simulated workstation.
+
+## Technical Implementation
+
+### Robot Model
+
+The ABB GoFa robot geometry was imported from CAD model files and converted into Unity-compatible mesh data.
+
+The robot is assembled from individual link meshes to form the complete six-axis robotic arm.
+
+### Robot Motion and Kinematics
+
+The project includes:
+
+- Six-axis robot joint control.
+- Forward kinematics.
+- Inverse kinematics.
+- Joint movement limits.
+- Trajectory planning for robot movement.
+- Automated pick-and-place positioning.
+
+### Workcell Simulation
+
+The workcell combines the robotic arm, conveyor belt, gripper, pallet and human worker into a single interactive simulation.
+
+The scene is initialized automatically when the simulation enters Play mode.
+
+## Project Structure
+
+```text
+Assets/
+├── Models/
+│   └── ABB_GoFa_Source~/
+├── Resources/
+│   ├── GoFaMeshes/
+│   └── Textures/
+├── Scenes/
+│   └── Main.unity
+├── Scripts/
+│   ├── Core/
+│   ├── Robot/
+│   ├── Workcell/
+│   └── UI/
+Packages/
+ProjectSettings/
+Tools/
+README.md
+```
+
+## Testing
+
+The project has been opened, executed and tested in **Unity 6 (6000.4.11f1)**.
+
+The main simulation features and keyboard controls have been tested.
+
+## Developed By
+
+**Theertha K B**
+
+A student-developed industrial automation and robotic simulation project using Unity 6 and C#.
