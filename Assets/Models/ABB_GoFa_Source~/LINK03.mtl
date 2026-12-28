@@ -1,0 +1,7 @@
+# FreeCAD v26.3 build0 Arch module
+# https://www.freecad.org
+newmtl color_707070
+Kd 0.43921568989753723 0.43921568989753723 0.43921568989753723
+Tr 0.0
+d 1.0
+# Material Count: 1
